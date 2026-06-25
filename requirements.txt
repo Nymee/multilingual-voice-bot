@@ -1,0 +1,13 @@
+fastapi==0.104.1
+pyngrok>=7.0.0
+uvicorn==0.24.0
+python-dotenv==1.0.0
+twilio==8.10.0
+websockets>=13.0
+deepgram-sdk==2.11.0
+google-genai>=1.0.0
+pydantic>=2.0.0
+httpx>=0.25.1
+aiofiles==23.2.1
+pytest==7.4.3
+pytest-asyncio==0.21.1

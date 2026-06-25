@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  insurance-voice-bot:
+    build: .
+    container_name: insurance-voice-bot
+    ports:
+      - "8000:8000"
+    environment:
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_PHONE_NUMBER=${TWILIO_PHONE_NUMBER}
+      - DEEPGRAM_API_KEY=${DEEPGRAM_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DEEPGRAM_MODEL=${DEEPGRAM_MODEL:-nova-2}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+      - ELEVENLABS_VOICE_ID=${ELEVENLABS_VOICE_ID:-21m00Tcm4TlvDq8ikWAM}
+      - ELEVENLABS_VOICE_EN=${ELEVENLABS_VOICE_EN:-}
+      - ELEVENLABS_VOICE_HI=${ELEVENLABS_VOICE_HI:-}
+      - ELEVENLABS_VOICE_MR=${ELEVENLABS_VOICE_MR:-}
+      - ELEVENLABS_VOICE_TA=${ELEVENLABS_VOICE_TA:-}
+      - ELEVENLABS_VOICE_KN=${ELEVENLABS_VOICE_KN:-}
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=${DEBUG:-false}
+      - PUBLIC_URL=${PUBLIC_URL}
+      - SESSIONS_DIR=sessions
+      - MAX_SESSIONS=${MAX_SESSIONS:-1000}
+      - SESSION_TIMEOUT=${SESSION_TIMEOUT:-3600}
+    volumes:
+      - ./sessions:/app/sessions
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
