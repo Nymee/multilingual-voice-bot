@@ -90,6 +90,8 @@ TWILIO_PHONE_NUMBER=+1234567890
 
 DEEPGRAM_API_KEY=dg_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
+GEMINI_API_KEY=your-google-gemini-api-key
+
 ELEVENLABS_API_KEY=sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM   # Rachel — works for all 5 languages
 ```
@@ -104,18 +106,24 @@ python3 run.py
 
 Expected output:
 ```
+============================================================
 🏥 INSURANCE VOICE BOT
+============================================================
+
 ✅ ngrok tunnel established!
-   Public URL: https://abc123.ngrok.io
-   Webhook:    https://abc123.ngrok.io/incoming_call
+   Public URL: https://abc123.ngrok-free.app
+   Webhook:    https://abc123.ngrok-free.app/incoming_call
+   WebSocket:  wss://abc123.ngrok-free.app/media_stream
+
 🚀 Starting server on 0.0.0.0:8000
+============================================================
 ```
 
 ### 4. Point Twilio at your server
 
 **Option A — automatic (recommended):**
 ```bash
-python3 app/configure_twilio.py
+python3 -m app.configure_twilio
 # Enter the ngrok URL when prompted
 ```
 
@@ -198,7 +206,7 @@ Every completed call is saved to `sessions/<callSid>.json`:
 pytest tests/ -v
 ```
 
-All 24 tests cover session management, state machine, all 5 language responses, and all recommendation tiers.
+All 28 tests cover session management, state machine, all 5 language responses, and all recommendation tiers.
 
 ## Run integration test (requires live API keys)
 
